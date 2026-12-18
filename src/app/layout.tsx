@@ -1,10 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cinzel,
-  Cormorant_Garamond,
-  Jost,
-  Noto_Sans_Malayalam,
-} from "next/font/google";
 import "./globals.css";
 import {
   getBusinessSettings,
@@ -19,34 +13,6 @@ import { Footer } from "@/components/Footer";
 import { SearchModal } from "@/components/SearchModal";
 import { WishlistDrawer } from "@/components/WishlistDrawer";
 import { MobileContactBar } from "@/components/MobileContactBar";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-jost",
-  display: "swap",
-});
-
-const notoMalayalam = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-malayalam",
-  display: "swap",
-});
 
 export const revalidate = 300;
 
@@ -144,10 +110,19 @@ export default async function RootLayout({
   }));
 
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${cinzel.variable} ${jost.variable} ${notoMalayalam.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#FFF8EF] text-[#291811] pb-14 md:pb-0">
         <script
           type="application/ld+json"

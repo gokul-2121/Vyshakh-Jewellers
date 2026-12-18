@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+:root {
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-jost: "Jost", system-ui, sans-serif;
+  --font-noto-malayalam: "Noto Sans Malayalam", system-ui, sans-serif;
+}
+
 @theme {
   --color-royal-burgundy: #650D16;
   --color-deep-maroon: #38090D;
