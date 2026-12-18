@@ -1,14 +1,27 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AlertTriangle, Info, Phone, RefreshCw } from "lucide-react";
-import { GoldRateChart } from "./GoldRateChart";
 import { formatIstTimestamp } from "@/lib/rates/validator";
 import type {
   CentralPublishedRateBundle,
   MetalRateHistoryRecord,
 } from "@/lib/rates/types";
+
+const GoldRateChart = dynamic(
+  () => import("./GoldRateChart").then((m) => m.GoldRateChart),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="border border-[#A67C32]/35 bg-[#FFF8EF] p-6 space-y-4">
+        <div className="h-6 w-56 animate-pulse bg-[#F2DDC3]" />
+        <div className="h-72 w-full animate-pulse bg-[#F2DDC3]/45" />
+      </div>
+    ),
+  }
+);
 
 interface GoldRatesClientProps {
   initialBundle: CentralPublishedRateBundle;
@@ -44,7 +57,7 @@ export function GoldRatesClient({
     }
   };
 
-  // Automatic 15-minute refresh polling against cached server endpoint
+  // Sync fresh cached rates on mount + 15-minute polling against cached server endpoint
   useEffect(() => {
     const interval = setInterval(() => {
       fetchCachedRates();

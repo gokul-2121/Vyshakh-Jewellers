@@ -6,7 +6,7 @@ import {
 } from "@/lib/data";
 import { GoldRatesClient } from "@/components/GoldRatesClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Gold & Silver Rates in Thiruvalla, Kerala",

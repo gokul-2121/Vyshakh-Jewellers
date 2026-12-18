@@ -8,7 +8,7 @@ import {
 } from "@/lib/data";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

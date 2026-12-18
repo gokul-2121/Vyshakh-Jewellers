@@ -9,7 +9,7 @@ import {
 } from "@/lib/data";
 import { HomeSections } from "@/components/HomeSections";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [settings, rateBundle, categories, collections, products, reviews] =

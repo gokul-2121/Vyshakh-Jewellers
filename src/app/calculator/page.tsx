@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getCalculatorSettings, getCentralPublishedRateBundle } from "@/lib/data";
 import { CalculatorClient } from "@/components/CalculatorClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Jewellery Price Calculator",

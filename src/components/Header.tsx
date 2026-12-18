@@ -52,15 +52,15 @@ export function Header({ rateBundle, settings, categories, collections }: Header
     <header className="sticky top-0 z-40 w-full">
       {/* Top Announcement Bar */}
       <div className="bg-[#38090D] text-[#F2DDC3] border-b border-[#A67C32]/30">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 text-xs">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs">
+          <div className="flex items-center gap-x-3 sm:gap-x-4 overflow-x-auto whitespace-nowrap">
             <Link
               href="/gold-rates"
-              className="inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#D4AF37] transition-colors"
             >
               <span className="text-[#D4AF37] font-medium">
                 {rateBundle.isStale && rateBundle.latestDate
-                  ? `22K Gold (${rateBundle.latestDate})`
+                  ? `22K (${rateBundle.latestDate})`
                   : t.announcement.gold22k}:
               </span>
               <span className="font-semibold text-[#FFF8EF]">
@@ -69,12 +69,15 @@ export function Header({ rateBundle, settings, categories, collections }: Header
                   : "Enquire"}
               </span>
             </Link>
-            <span className="hidden sm:inline text-[#A67C32]/60">|</span>
+            <span className="text-[#A67C32]/60">|</span>
             <Link
               href="/gold-rates"
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#D4AF37] transition-colors"
             >
-              <span className="text-[#D4AF37] font-medium">{t.announcement.sovereign}:</span>
+              <span className="text-[#D4AF37] font-medium">
+                <span className="hidden sm:inline">{t.announcement.sovereign}</span>
+                <span className="sm:hidden">8g</span>:
+              </span>
               <span className="font-semibold text-[#FFF8EF]">
                 {rateBundle.gold22k?.price_per_sovereign
                   ? `₹${Number(rateBundle.gold22k.price_per_sovereign).toLocaleString("en-IN")}`
@@ -96,20 +99,22 @@ export function Header({ rateBundle, settings, categories, collections }: Header
             {rateBundle.isStale && (
               <Link
                 href="/contact"
-                className="rounded border border-[#D4AF37]/40 bg-[#650D16] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[#F2DDC3] hover:border-[#D4AF37]"
+                className="hidden sm:inline-block rounded border border-[#D4AF37]/40 bg-[#650D16] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[#F2DDC3] hover:border-[#D4AF37]"
               >
                 {rateBundle.latestDate ? "Last Verified Rate" : "Contact Store"}
               </Link>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center">
             <a
               href={`tel:${settings.mobile.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-1.5 text-[#F2DDC3] hover:text-[#D4AF37] transition-colors"
+              className="inline-flex items-center gap-1 text-[#F2DDC3] hover:text-[#D4AF37] transition-colors"
+              aria-label={`Call ${settings.mobile}`}
             >
               <Phone className="h-3 w-3 text-[#D4AF37]" />
-              <span>{settings.mobile}</span>
+              <span className="hidden sm:inline">{settings.mobile}</span>
+              <span className="sm:hidden">Call</span>
             </a>
           </div>
         </div>
@@ -296,14 +301,14 @@ export function Header({ rateBundle, settings, categories, collections }: Header
 
         {/* Mobile Navigation Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-[#A67C32]/30 bg-[#FFF8EF] px-4 py-5 space-y-4">
-            <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
+          <div className="lg:hidden max-h-[80vh] overflow-y-auto border-t border-[#A67C32]/30 bg-[#FFF8EF] px-4 py-4">
+            <nav className="flex flex-col" aria-label="Mobile Navigation">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`text-sm uppercase tracking-wider py-1.5 border-b border-[#A67C32]/15 ${
+                  className={`min-h-[44px] flex items-center text-sm uppercase tracking-wider border-b border-[#A67C32]/15 ${
                     pathname === item.href
                       ? "text-[#650D16] font-semibold"
                       : "text-[#291811]"
@@ -315,28 +320,28 @@ export function Header({ rateBundle, settings, categories, collections }: Header
               <Link
                 href="/calculator"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm uppercase tracking-wider py-1.5 border-b border-[#A67C32]/15 text-[#291811]"
+                className="min-h-[44px] flex items-center text-sm uppercase tracking-wider border-b border-[#A67C32]/15 text-[#291811]"
               >
                 {t.nav.calculator}
               </Link>
               <Link
                 href="/repair-tracking"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm uppercase tracking-wider py-1.5 border-b border-[#A67C32]/15 text-[#291811]"
+                className="min-h-[44px] flex items-center text-sm uppercase tracking-wider border-b border-[#A67C32]/15 text-[#291811]"
               >
                 {t.nav.repairTrack}
               </Link>
               <Link
                 href="/custom-design"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm uppercase tracking-wider py-1.5 border-b border-[#A67C32]/15 text-[#291811]"
+                className="min-h-[44px] flex items-center text-sm uppercase tracking-wider border-b border-[#A67C32]/15 text-[#291811]"
               >
                 Custom Jewellery Design
               </Link>
               <Link
                 href="/old-gold-exchange"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm uppercase tracking-wider py-1.5 text-[#291811]"
+                className="min-h-[44px] flex items-center text-sm uppercase tracking-wider text-[#291811]"
               >
                 Old Gold Exchange
               </Link>

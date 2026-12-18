@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
 import crypto from "crypto";
 import { getRateProvider } from "./providers";
@@ -26,7 +27,9 @@ import type {
 } from "./types";
 
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
-const CACHE_DIR = path.join(process.cwd(), "data");
+const CACHE_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "vyshakh-rates")
+  : path.join(process.cwd(), "data");
 const CACHE_FILE = path.join(CACHE_DIR, "metal-rates-cache.json");
 
 export const REFERENCE_DISCLAIMER =

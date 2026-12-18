@@ -138,7 +138,7 @@ export function CollectionsClient({
                   setMetalFilter(metal);
                   setPage(1);
                 }}
-                className={`px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-colors ${
+                className={`min-h-[44px] px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-colors ${
                   metalFilter === metal
                     ? "bg-[#650D16] text-[#FFF8EF] border-[#650D16]"
                     : "bg-[#FFF8EF] text-[#291811] border-[#A67C32]/40 hover:border-[#650D16]"

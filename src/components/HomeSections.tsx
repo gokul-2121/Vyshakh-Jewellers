@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Award,
   Calculator,
@@ -43,13 +42,6 @@ interface HomeSectionsProps {
   reviews: CustomerReview[];
 }
 
-const fadeUp = {
-  initial: { opacity: 0, y: 18 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-  transition: { duration: 0.65, ease: "easeOut" as const },
-};
-
 export function HomeSections({
   settings,
   rateBundle,
@@ -69,10 +61,10 @@ export function HomeSections({
     <div>
       {/* SECTION 1: CINEMATIC HERO */}
       <section className="relative overflow-hidden bg-[#F2DDC3] border-b border-[#A67C32]/30">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12 min-h-[600px]">
-          <div className="lg:col-span-6 flex flex-col justify-center px-6 py-14 lg:py-20 lg:pr-12">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#D4AF37] bg-[#38090D] shadow-sm">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12 lg:min-h-[580px]">
+          <div className="lg:col-span-6 flex flex-col justify-center px-4 sm:px-6 py-9 sm:py-14 lg:py-20 lg:pr-12">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border border-[#D4AF37] bg-[#38090D] shadow-sm">
                 <Image
                   src="/images/vj-emblem-circle.png"
                   alt="Vyshakh Jewellers Royal Emblem"
@@ -81,41 +73,42 @@ export function HomeSections({
                   className="object-cover"
                 />
               </div>
-              <p className="font-[family-name:var(--font-cinzel)] text-xs uppercase tracking-[0.28em] text-[#A67C32]">
+              <p className="font-[family-name:var(--font-cinzel)] text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#A67C32]">
                 {t.hero.tagline}
               </p>
             </div>
-            <h1 className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-[#650D16]">
+            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-[#650D16]">
               {t.hero.headline}
             </h1>
-            <p className="mt-5 max-w-xl text-base sm:text-lg text-[#291811]/85 leading-relaxed">
+            <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg text-[#291811]/85 leading-relaxed">
               {t.hero.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link
                 href="/collections"
-                className="border border-[#D4AF37] bg-[#650D16] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFF8EF] hover:bg-[#38090D] transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center border border-[#D4AF37] bg-[#650D16] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFF8EF] hover:bg-[#38090D] transition-colors"
               >
                 {t.hero.primaryCta}
               </Link>
               <Link
                 href="/contact"
-                className="border border-[#650D16] bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#650D16] hover:bg-[#650D16] hover:text-[#FFF8EF] transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center border border-[#650D16] bg-transparent px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#650D16] hover:bg-[#650D16] hover:text-[#FFF8EF] transition-colors"
               >
                 {t.hero.secondaryCta}
               </Link>
             </div>
-            <p className="mt-8 text-xs tracking-wider text-[#291811]/65 uppercase">
+            <p className="mt-5 sm:mt-8 text-[11px] sm:text-xs tracking-wider text-[#291811]/65 uppercase">
               {settings.address_line2} • {settings.opening_hours_mon_sat}
             </p>
           </div>
 
-          <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-full">
+          <div className="lg:col-span-6 relative min-h-[250px] sm:min-h-[360px] lg:min-h-full">
             <Image
               src="/images/hero-kerala-bridal.jpg"
               alt="Traditional Kerala 22K gold jewellery draped on royal burgundy silk at Vyshakh Jewellers"
               fill
               priority
+              fetchPriority="high"
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
@@ -180,7 +173,7 @@ export function HomeSections({
       </section>
 
       {/* SECTION 3: SHOP BY CATEGORY */}
-      <motion.section {...fadeUp} className="py-16 lg:py-20 bg-[#FFF8EF]">
+      <section className="py-12 lg:py-20 bg-[#FFF8EF]">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-[family-name:var(--font-cinzel)] text-xs uppercase tracking-[0.25em] text-[#A67C32]">
@@ -221,10 +214,10 @@ export function HomeSections({
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 4: SIGNATURE COLLECTIONS */}
-      <motion.section {...fadeUp} className="py-16 lg:py-20 bg-[#F2DDC3]/45 border-y border-[#A67C32]/25">
+      <section className="py-12 lg:py-20 bg-[#F2DDC3]/45 border-y border-[#A67C32]/25">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-[family-name:var(--font-cinzel)] text-xs uppercase tracking-[0.25em] text-[#A67C32]">
@@ -267,10 +260,10 @@ export function HomeSections({
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 5: FEATURED JEWELLERY */}
-      <motion.section {...fadeUp} className="py-16 lg:py-20 bg-[#FFF8EF]">
+      <section className="py-12 lg:py-20 bg-[#FFF8EF]">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
@@ -299,7 +292,7 @@ export function HomeSections({
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 6: GOLD AND SILVER RATE */}
       <section className="velvet-burgundy text-[#F2DDC3] py-16 lg:py-20 border-y-2 border-[#D4AF37]/50">
@@ -406,7 +399,7 @@ export function HomeSections({
       </section>
 
       {/* SECTION 7: IN-HOUSE CRAFTSMANSHIP */}
-      <motion.section {...fadeUp} className="py-16 lg:py-20 bg-[#FFF8EF]">
+      <section className="py-12 lg:py-20 bg-[#FFF8EF]">
         <div className="mx-auto max-w-7xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 relative aspect-[4/3] w-full overflow-hidden border border-[#A67C32]/40">
             <Image
@@ -457,10 +450,10 @@ export function HomeSections({
             </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 8: REPAIR & RESTORATION */}
-      <motion.section {...fadeUp} className="py-16 lg:py-20 bg-[#F2DDC3]/45 border-y border-[#A67C32]/25">
+      <section className="py-12 lg:py-20 bg-[#F2DDC3]/45 border-y border-[#A67C32]/25">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-[family-name:var(--font-cinzel)] text-xs uppercase tracking-[0.25em] text-[#A67C32]">
@@ -513,7 +506,7 @@ export function HomeSections({
             </Link>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 9: BRIDAL EXPERIENCE */}
       <section className="relative velvet-burgundy text-[#FFF8EF] py-20 overflow-hidden">
@@ -562,7 +555,7 @@ export function HomeSections({
       </section>
 
       {/* SECTION 10: OUR HERITAGE */}
-      <motion.section {...fadeUp} className="py-16 lg:py-20 bg-[#FFF8EF]">
+      <section className="py-12 lg:py-20 bg-[#FFF8EF]">
         <div className="mx-auto max-w-7xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 flex justify-center">
             <BrandLogo variant="emblem" className="w-full max-w-[360px]" />
@@ -592,7 +585,7 @@ export function HomeSections({
             </Link>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 11: VERIFIED CUSTOMER EXPERIENCES */}
       <section className="py-16 bg-[#F2DDC3]/45 border-y border-[#A67C32]/25">

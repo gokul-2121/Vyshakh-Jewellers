@@ -32,6 +32,7 @@ export function ProductDetailClient({
   const { addRecentlyViewed, isWishlisted, toggleWishlist, locale } = useStore();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   // Enquiry form state
   const [customerName, setCustomerName] = useState("");
@@ -144,8 +145,21 @@ export function ProductDetailClient({
         {/* Image Gallery with Zoom */}
         <div className="lg:col-span-6 space-y-4">
           <div
-            className="relative aspect-square w-full overflow-hidden border border-[#A67C32]/40 bg-[#F2DDC3]/40 cursor-zoom-in"
+            className="relative aspect-square w-full overflow-hidden border border-[#A67C32]/40 bg-[#F2DDC3]/40 cursor-zoom-in touch-pan-y"
             onClick={() => setZoomed(!zoomed)}
+            onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+            onTouchEnd={(e) => {
+              if (touchStartX === null || images.length <= 1) return;
+              const delta = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+              if (Math.abs(delta) > 40) {
+                setSelectedIdx((prev) =>
+                  delta < 0
+                    ? (prev + 1) % images.length
+                    : (prev - 1 + images.length) % images.length
+                );
+              }
+              setTouchStartX(null);
+            }}
           >
             <Image
               src={activeImage.image_url}

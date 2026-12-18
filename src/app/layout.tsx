@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cinzel,
   Cormorant_Garamond,
@@ -48,7 +48,13 @@ const notoMalayalam = Noto_Sans_Malayalam({
   display: "swap",
 });
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#650D16",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -131,17 +137,23 @@ export default async function RootLayout({
     image: "https://www.vyshakhjewellers.com/images/vyshakh-emblem.jpg",
   };
 
+  const compactProducts = products.map((p) => ({
+    ...p,
+    description: "",
+    images: p.images.slice(0, 1),
+  }));
+
   return (
     <html
       lang="en"
       className={`${cormorant.variable} ${cinzel.variable} ${jost.variable} ${notoMalayalam.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FFF8EF] text-[#291811] pb-12 md:pb-0">
+      <body className="min-h-screen flex flex-col bg-[#FFF8EF] text-[#291811] pb-14 md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <StoreProvider initialProducts={products}>
+        <StoreProvider initialProducts={compactProducts}>
           <Header
             rateBundle={rateBundle}
             settings={settings}
