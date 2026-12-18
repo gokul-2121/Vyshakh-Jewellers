@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-burgundy: #650D16;
+  --color-deep-maroon: #38090D;
+  --color-champagne-beige: #F2DDC3;
+  --color-royal-gold: #D4AF37;
+  --color-antique-gold: #A67C32;
+  --color-warm-ivory: #FFF8EF;
+  --color-espresso-brown: #291811;
+
+  --font-editorial: var(--font-cormorant), Georgia, serif;
+  --font-luxury: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-malayalam: var(--font-noto-malayalam), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF8EF;
+    color: #291811;
+  }
+
+  body {
+    font-family: var(--font-jost), var(--font-noto-malayalam), system-ui, sans-serif;
+    background-color: #FFF8EF;
+    color: #291811;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-cormorant), var(--font-noto-malayalam), Georgia, serif;
+  }
+}
+
+/* Subtle Kerala ornamental border motif */
+.heritage-border {
+  border: 1px solid rgba(166, 124, 50, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.12);
+}
+
+/* Burgundy velvet texture for selected luxury sections */
+.velvet-burgundy {
+  background-color: #650D16;
+  background-image:
+    radial-gradient(ellipse at 25% 20%, rgba(130, 22, 34, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(56, 9, 13, 0.85) 0%, transparent 65%),
+    linear-gradient(135deg, #650D16 0%, #4C0A11 50%, #38090D 100%);
+}
+
+/* Subtle occasional four-point sparkle on the final H of VYSHAKH */
+@keyframes vj-sparkle {
+  0%, 72%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1.22) rotate(12deg);
+  }
+  90% {
+    opacity: 0.7;
+    transform: scale(0.95) rotate(24deg);
+  }
+}
+
+.vj-final-h-sparkle {
+  animation: vj-sparkle 6.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vj-final-h-sparkle {
+    animation: none;
+    opacity: 0.9;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2DDC3;
+}
+::-webkit-scrollbar-thumb {
+  background: #A67C32;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #650D16;
+}
